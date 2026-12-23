@@ -10,7 +10,7 @@ import pandas as pd
 from explore import load_puzzles, DATA_PATH
 from features import build_feature_table
 
-df = load_puzzles(DATA_PATH, n_rows=1000)
+df = load_puzzles(DATA_PATH, n_rows=100000)
 features = build_feature_table(df)
 features["Rating"] = df["Rating"]
 print(features.head())
@@ -30,6 +30,39 @@ print(features["num_legal_moves"].corr(features["Rating"]))
 print(features["num_pieces"].corr(features["Rating"]))
 # Result: close to zero with corr -0.03829905, num_pieces might mean slighty 
 # easier (low rating)
+
+print(df["Popularity"].corr(df["Rating"]))
+# Result: close to zero with corr -0.0564037, popularity might mean slightly easier
+
+print (df["NbPlays"].corr(df["Rating"]))
+# Result: close to zero with corr 0.055240897, number of plays might mean slightly harder
+
+def compare_theme(df, theme):
+    has_theme = df["Themes"].str.contains(theme)
+    print("With:", df[has_theme]["Rating"].mean())
+    print("Without:", df[~has_theme]["Rating"].mean())
+    print("Count:", has_theme.sum())
+
+for theme in ["fork", "sacrifice"]:
+    print(theme)
+    compare_theme(df, theme)
+# Fork: 1291 with, 1474 without (easier), n = 2827
+# Sacrifice: 1679 with, 1446 without (harder), n = 7598
+
+# has_fork = df["Themes"].str.contains("fork")
+# print(features[has_fork]["solution_length"].mean())
+# print(features[~has_fork]["solution_length"].mean())
+# Result: puzzles with fork moves average a solution 4.111 moves after the opponent's first, 
+# while puzzles without fork average a solution 3.5498 moves after the opponent's first
+
+# for length in [3, 4, 5]:
+    # same_length = features["solution_length"] == length
+    # print(features[same_length & has_fork]["Rating"].mean())
+    # print(features[same_length & ~has_fork]["Rating"].mean())
+    # print("Fork count:", (same_length & has_fork).sum())
+    # print("Puzzles:", len(features), len(df))
+    # print("Total forks:", has_fork.sum())
+
 
 
 
