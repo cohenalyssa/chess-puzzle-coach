@@ -37,6 +37,12 @@ print(df["Popularity"].corr(df["Rating"]))
 print (df["NbPlays"].corr(df["Rating"]))
 # Result: close to zero with corr 0.055240897, number of plays might mean slightly harder
 
+longer = features[features["solution_length"] >= 3]
+print(longer.groupby("second_move_capture")["Rating"].mean())
+# Result: very small difference,those with capture had 1577.094088, and those 
+# without had 1544.400313       
+
+
 def compare_theme(df, theme):
     has_theme = df["Themes"].str.contains(theme)
     print("With:", df[has_theme]["Rating"].mean())
