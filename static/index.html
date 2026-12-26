@@ -27,16 +27,22 @@
     <body>
         <h1>Chess Puzzle Coach</h1>
         <p>Welcome to Chess Puzzle Coach! Try out solving a puzzle to see 
-            your baseline level and the coach will adjust the puzzle difficulty 
-            to your current level.</p>
+            your baseline level.</p>
         <div id="board"></div>
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"></script>
         <script>
             const board = Chessboard("board", {
-                position: "r6k/pp2r2p/4Rp1Q/3p4/8/1N1P2b1/PqP3PP/7K w - - 0 25",
+                position: "start",
                 pieceTheme: "https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png"
             });
+            console.log("script is running");
+            fetch("/chess-puzzle-coach").then(response => response.json()).then(puzzle => {
+                console.log("got:", puzzle);
+                board.position(puzzle.fen);
+            })
+            /* fetch("/chess-puzzle-coach").then(response => response.json())
+            .then(puzzle => {board.position(puzzle.fen)}); */
         </script>
     </body>
 </html>
