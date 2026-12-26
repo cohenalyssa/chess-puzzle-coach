@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Chess Puzzle Coach</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css">
+        <style>
+            body {
+                font-family: sans-serif;
+                text-align: center;
+            }
+            #board {
+                width: 400px;
+                margin: 0 auto;
+            }
+            .white-1e1d7 {
+                background-color: #eeeed2;
+                color: #769656;
+            }
+            .black-3c85d {
+                background-color: #769656;
+                color: #eeeed2;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Chess Puzzle Coach</h1>
+        <p>Welcome to Chess Puzzle Coach! Try out solving a puzzle to see 
+            your baseline level and the coach will adjust the puzzle difficulty 
+            to your current level.</p>
+        <div id="board"></div>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"></script>
+        <script>
+            const board = Chessboard("board", {
+                position: "r6k/pp2r2p/4Rp1Q/3p4/8/1N1P2b1/PqP3PP/7K w - - 0 25",
+                pieceTheme: "https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png"
+            });
+        </script>
+    </body>
+</html>
